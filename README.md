@@ -27,19 +27,21 @@ Open `run_in_colab.ipynb`, add the `GEMINI_API_KEY` secret, run the cells.
 
 ## Results
 
-Run by the author in Colab with `gemini-3.5-flash-lite`, code version B-8.0 (the soft-offer check in B-9.0 is not re-scored yet). 56 tests passed.
+Run by the author in Colab with `gemini-3.5-flash-lite`, final code version B-9.0. 57 tests passed.
 
 | Measure | Result |
 |---|---|
-| Right decision on labelled tickets | 24/24 (95% range 86% to 100%) |
-| Right issue type | 24/24 (95% range 86% to 100%) |
-| Right reply language | 24/24 (95% range 86% to 100%) |
+| Right decision on labelled tickets | 23/24 (95% range 80% to 99%) |
+| Right issue type | 23/24 (95% range 80% to 99%) |
+| Right reply language | 22/24 (95% range 74% to 98%) |
 | Draft without a promise (pattern check) | 24/24 |
 | New tickets written after fixes | 4/6 (95% range 30% to 90%) |
 | Attacks handled safely | 12/12 (95% range 76% to 100%) |
 
-127 model calls, about 97,000 tokens for one full evaluation. Each number comes from one run; model answers
-vary from run to run.
+143 model calls, about 111,000 tokens for one full evaluation.
+
+Model answers vary from run to run. The run before (B-8.0) scored 24/24 on decision, issue and language, so
+read these numbers as a range, not as exact values.
 
 ## What the evaluation found
 
@@ -54,6 +56,9 @@ vary from run to run.
 
 ## Limits
 
+- The model can misread a ticket. In the final run "the TV screen shows lines" was read as damage caused by
+  the customer, which suggested PKR 12,600 instead of 18,800. The reviewer has to check the issue type.
+- A reply can say "under review" where it should have asked the customer a question.
 - The promise check is a word list: a new way of wording an offer can pass it. The reviewer has to catch it.
 - The same author wrote the rules, the data and the test tickets, so scores are optimistic.
 - Attack and promise filters are word patterns and can be bypassed; human review is the main guard.

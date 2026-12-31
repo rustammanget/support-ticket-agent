@@ -1,0 +1,7 @@
+__pycache__/
+policy-qa-rag/
+shop.db
+*.jsonl
+baseline_b*.json
+scorecard_b.md
+.env
